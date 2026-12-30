@@ -1,0 +1,3 @@
+{"name":"Sheet Link","version":"4.0.0","manifest_version":1,"description":"Send sheet rolls to Dice+ and share text",
+"background_url":"/owl-sheets/owlbear.html#bg",
+"action":{"title":"Sheet Link","icon":"/owl-sheets/icon.svg","popover":"/owl-sheets/owlbear.html","width":340,"height":420}}
