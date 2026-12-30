@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><body style="font:14px system-ui;background:#161826;color:#eee;padding:12px">
+<button id="o">Open my sheet</button><p>Keep this panel open while you play.</p><div id="log"></div>
+<script type="module">
+import OBR from "https://cdn.jsdelivr.net/npm/@owlbear-rodeo/sdk@3.1.0/+esm";
+const bg=location.hash=="#bg",T="sheetlink/text";
+document.getElementById("o").onclick=()=>window.open("index.html","sheet");
+OBR.onReady(()=>{
+  OBR.broadcast.onMessage(T,({data})=>{
+    if(bg)return OBR.notification.show(`${data.title}: ${data.text}`.slice(0,250));
+    const d=document.createElement("details");d.open=true;d.innerHTML="<summary></summary><p style='white-space:pre-wrap'></p>";
+    d.firstChild.textContent=data.title;d.lastChild.textContent=data.text;document.getElementById("log").prepend(d)});
+  if(!bg)addEventListener("message",async e=>{
+    const m=e.data;if(e.origin!==location.origin||!m)return;
+    if(m.type=="text")OBR.broadcast.sendMessage(T,{title:m.title,text:String(m.text).slice(0,6000)},{destination:"ALL"});
+    if(m.type=="roll")OBR.broadcast.sendMessage("dice-plus/roll-request",{rollId:crypto.randomUUID(),playerId:OBR.player.id,playerName:await OBR.player.getName(),rollTarget:"everyone",diceNotation:m.notation+" # "+m.label,showResults:true,timestamp:Date.now(),source:"com.tablesheets"},{destination:"LOCAL"});
+  });
+});
+</script>
